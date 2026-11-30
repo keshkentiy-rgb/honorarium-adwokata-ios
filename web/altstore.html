@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Honorarium adwokata na iPhone</title>
+<title>Honorarium adwokata dla iPhone</title>
+<meta name="description" content="Pobierz i zainstaluj aplikację «Honorarium adwokata» na iPhone i iPad przez AltStore Classic. Bezpłatnie, bez rejestracji.">
 <style>
   :root{
     --navy:#0f1f3d; --navy-light:#16294b; --cream:#faf8f3;
@@ -13,6 +14,7 @@
   body{
     margin:0; background:var(--cream); color:var(--navy);
     font-family:Georgia,'Times New Roman',serif; line-height:1.6;
+    -webkit-text-size-adjust:100%;
   }
   header{
     background:linear-gradient(160deg,var(--navy-light),var(--navy));
@@ -24,10 +26,14 @@
   main{max-width:640px; margin:0 auto; padding:1.6rem 1.2rem 3rem}
   .cta{
     display:block; text-align:center; background:var(--gold); color:var(--navy);
-    text-decoration:none; font-weight:700; padding:.95rem 1rem;
-    border-radius:12px; margin:1.4rem 0 .6rem; font-size:1.02rem;
+    text-decoration:none; font-weight:700; padding:1.05rem 1rem;
+    border-radius:12px; margin:1.4rem 0 .5rem; font-size:1.05rem;
+    border:1px solid rgba(15,31,61,.12);
   }
-  .hint{font-size:.85rem; color:#5b6472; text-align:center; margin:0 0 1.8rem}
+  .cta:active{transform:translateY(1px)}
+  .hint{font-size:.85rem; text-align:center; color:#5b6472; margin:0 0 1.4rem}
+  .alt{text-align:center; font-size:.86rem; margin:0 0 1.8rem}
+  .alt a{color:var(--navy); text-decoration:underline; text-underline-offset:3px}
   ol{padding-left:1.25rem} li{margin:.55rem 0}
   .note{
     background:#fff; border:1px solid var(--border); border-left:4px solid var(--gold);
@@ -37,7 +43,7 @@
     font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.85em;
     background:#fff; border:1px solid var(--border); border-radius:5px; padding:1px 5px;
   }
-  footer{text-align:center; font-size:.8rem; color:#6b7280; padding:0 1.2rem 2.4rem}
+  footer{text-align:center; font-size:.8rem; color:#6b7280; padding:1rem 1.2rem 2.4rem}
 </style>
 </head>
 <body>
@@ -48,27 +54,29 @@
 </header>
 
 <main>
-  <p>Aplikacja jest rozpowszechniana przez AltStore Classic. Jest bezpłatna i
-  nie wymaga App Store, ale instalacja składa się z dwóch kroków.</p>
+  <p>Aplikacja jest rozpowszechniana przez <strong>AltStore Classic</strong>. Jest bezpłatna
+  i nie wymaga App Store — podpisuje ją sam AltStore, kluczem Apple ID osoby,
+  która ją instaluje.</p>
 
-  <a class="cta" id="addSource" href="#">Dodaj źródło do AltStore</a>
-  <p class="hint">Przycisk zadziała, jeśli AltStore jest już zainstalowany na tym iPhonie</p>
+  <a class="cta" id="install" href="#">Pobierz i zainstaluj</a>
+  <p class="hint">Przycisk otworzy AltStore i zainstaluje aplikację na tym iPhonie</p>
+
+  <p class="alt"><a id="addSource" href="#">Dodaj źródło, aby dostawać aktualizacje</a></p>
 
   <ol>
-    <li>Zainstaluj <strong>AltStore Classic</strong> według instrukcji na
-        altstore.io. Jednorazowo potrzebny będzie komputer z AltServerem,
-        późniejsze aktualizacje idą przez Wi-Fi.</li>
-    <li>Otwórz AltStore, zakładka <strong>Sources</strong>, i dodaj adres
-        źródła (przyciskiem powyżej albo ręcznie).</li>
-    <li>Znajdź na liście «Honorarium adwokata» i naciśnij
+    <li>Jeśli AltStore nie jest jeszcze zainstalowany — zainstaluj
+        <strong>AltStore Classic</strong> według instrukcji z altstore.io. Jednorazowo
+        potrzebny będzie komputer z AltServerem, późniejsze aktualizacje idą przez Wi-Fi.</li>
+    <li>Naciśnij przycisk «Pobierz i zainstaluj» — AltStore pobierze aplikację
+        i zainstaluje ją.</li>
+    <li>Otwórz AltStore, znajdź «Honorarium adwokata» i naciśnij
         <strong>Zainstaluj</strong>.</li>
   </ol>
 
   <div class="note">
-    <strong>O czym trzeba wiedzieć.</strong> Podpis AltStore Classic jest ważny
-    siedem dni: raz w tygodniu aplikację trzeba odświeżyć w AltStore, inaczej
-    się nie uruchomi. Jednocześnie na urządzeniu można trzymać najwyżej trzy
-    takie aplikacje.
+    <strong>Co warto wiedzieć.</strong> Podpis AltStore Classic jest ważny siedem dni:
+    raz w tygodniu aplikację trzeba odświeżyć w AltStore, inaczej się nie uruchomi.
+    Jednocześnie na urządzeniu można trzymać najwyżej trzy takie aplikacje.
   </div>
 
   <div class="note">
@@ -85,9 +93,10 @@
 </footer>
 
 <script>
+  var IPA_URL    = "https://github.com/keshkentiy-rgb/honorarium-adwokata-ios/releases/latest/download/HonorariumAdwokata.ipa";
   var SOURCE_URL = "https://github.com/keshkentiy-rgb/honorarium-adwokata-ios/releases/latest/download/source.json";
-  var link = document.getElementById("addSource");
-  link.href = "altstore://source?url=" + encodeURIComponent(SOURCE_URL);
+  document.getElementById("install").href  = "altstore://install?url=" + encodeURIComponent(IPA_URL);
+  document.getElementById("addSource").href = "altstore://source?url="  + encodeURIComponent(SOURCE_URL);
 </script>
 </body>
 </html>
