@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Honorarium adwokata na iPhone</title>
+<style>
+  :root{
+    --navy:#0f1f3d; --navy-light:#16294b; --cream:#faf8f3;
+    --gold:#c9a227; --gold-light:#e8c766; --border:rgba(15,31,61,.14);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--cream); color:var(--navy);
+    font-family:Georgia,'Times New Roman',serif; line-height:1.6;
+  }
+  header{
+    background:linear-gradient(160deg,var(--navy-light),var(--navy));
+    color:#fff; padding:2.6rem 1.2rem 2.2rem; text-align:center;
+  }
+  header h1{margin:.6rem 0 .3rem; font-size:1.55rem; font-weight:600}
+  header p{margin:0; color:rgba(255,255,255,.72); font-size:.95rem}
+  .mark{font-size:3rem; color:var(--gold-light); line-height:1}
+  .flag{
+    width:140px; height:5px; margin:.9rem auto 0; border-radius:3px;
+    background:linear-gradient(90deg,#f4f1ea 0 50%,#d7262f 50% 100%);
+  }
+  main{max-width:640px; margin:0 auto; padding:1.6rem 1.2rem 3rem}
+  .cta{
+    display:block; text-align:center; background:var(--gold); color:var(--navy);
+    text-decoration:none; font-weight:700; padding:.95rem 1rem;
+    border-radius:12px; margin:1.4rem 0 .6rem; font-size:1.02rem;
+  }
+  .hint{font-size:.85rem; color:#5b6472; text-align:center; margin:0 0 1.8rem}
+  ol{padding-left:1.25rem} li{margin:.55rem 0}
+  .note{
+    background:#fff; border:1px solid var(--border); border-left:4px solid var(--gold);
+    border-radius:10px; padding:.9rem 1rem; margin:1.6rem 0; font-size:.92rem;
+  }
+  code{
+    font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.85em;
+    background:#fff; border:1px solid var(--border); border-radius:5px; padding:1px 5px;
+  }
+  footer{text-align:center; font-size:.8rem; color:#6b7280; padding:0 1.2rem 2.4rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="mark">&Sigma;</div>
+  <h1>Honorarium adwokata</h1>
+  <p>Wersja na iPhone'a i iPada</p>
+  <div class="flag"></div>
+</header>
+
+<main>
+  <p>Aplikacja jest rozpowszechniana przez AltStore Classic. Jest bezpłatna i
+  nie wymaga App Store, ale instalacja składa się z dwóch kroków.</p>
+
+  <a class="cta" id="addSource" href="#">Dodaj źródło do AltStore</a>
+  <p class="hint">Przycisk zadziała, jeśli AltStore jest już zainstalowany na tym iPhonie</p>
+
+  <ol>
+    <li>Zainstaluj <strong>AltStore Classic</strong> według instrukcji na
+        altstore.io. Jednorazowo potrzebny będzie komputer z AltServerem,
+        późniejsze aktualizacje idą przez Wi-Fi.</li>
+    <li>Otwórz AltStore, zakładka <strong>Sources</strong>, i dodaj adres
+        źródła (przyciskiem powyżej albo ręcznie).</li>
+    <li>Znajdź na liście «Honorarium adwokata» i naciśnij
+        <strong>Zainstaluj</strong>.</li>
+  </ol>
+
+  <div class="note">
+    <strong>O czym trzeba wiedzieć.</strong> Podpis AltStore Classic jest ważny
+    siedem dni: raz w tygodniu aplikację trzeba odświeżyć w AltStore, inaczej
+    się nie uruchomi. Jednocześnie na urządzeniu można trzymać najwyżej trzy
+    takie aplikacje.
+  </div>
+
+  <div class="note">
+    <strong>Prostsza droga bez sklepu.</strong> Otwórz
+    <code>honorarium-adwokata.netlify.app</code> w Safari, naciśnij
+    «Udostępnij» i «Do ekranu początkowego». Kalkulator dostanie własną ikonę,
+    będzie się otwierał na pełnym ekranie i nie będzie wymagał cotygodniowego
+    odświeżania.
+  </div>
+</main>
+
+<footer>
+  Key Legal Factors B.V. &middot; Metodyka MCDA Denysa Keshkentiia
+</footer>
+
+<script>
+  var SOURCE_URL = "https://github.com/keshkentiy-rgb/honorarium-adwokata-ios/releases/latest/download/source.json";
+  var link = document.getElementById("addSource");
+  link.href = "altstore://source?url=" + encodeURIComponent(SOURCE_URL);
+</script>
+</body>
+</html>

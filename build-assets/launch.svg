@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="620" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16294b"/>
+      <stop offset="1" stop-color="#0b1730"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8c766"/>
+      <stop offset="0.55" stop-color="#c9a227"/>
+      <stop offset="1" stop-color="#a8841c"/>
+    </linearGradient>
+  </defs>
+
+  
+
+  <!-- promienie nad symbolem -->
+  <g stroke="url(#gold)" stroke-linecap="round" fill="none" opacity="0.9">
+    <path d="M512 196 L512 258" stroke-width="16"/>
+    <path d="M398 214 L418 272" stroke-width="13"/>
+    <path d="M626 214 L606 272" stroke-width="13"/>
+    <path d="M296 262 L331 313" stroke-width="11"/>
+    <path d="M728 262 L693 313" stroke-width="11"/>
+    <path d="M214 332 L261 371" stroke-width="9"/>
+    <path d="M810 332 L763 371" stroke-width="9"/>
+  </g>
+
+  <!-- sigma -->
+  <text x="512" y="672" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="430" font-weight="700" fill="url(#gold)">&#931;</text>
+
+  <!-- biało-czerwony pasek zamiast złotej linii -->
+  <rect x="372" y="762" width="140" height="7" rx="3.5" fill="#f4f1ea"/>
+  <rect x="512" y="762" width="140" height="7" rx="3.5" fill="#d7262f"/>
+
+  <text x="523" y="864" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="104" font-weight="700" letter-spacing="22" fill="url(#gold)">KLF</text>
+</svg>
