@@ -1,0 +1,107 @@
+name: Build unsigned IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Wersja (np. 1.0.0)"
+        required: true
+        default: "1.0.0"
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ustal wersję
+        id: ver
+        run: |
+          if [ -n "${{ github.event.inputs.version }}" ]; then
+            V="${{ github.event.inputs.version }}"
+          else
+            V="${GITHUB_REF_NAME#v}"
+          fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "build=${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+          echo "date=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+      - name: Zainstaluj XcodeGen
+        run: brew install xcodegen
+
+      - name: Wygeneruj projekt
+        run: xcodegen generate
+
+      - name: Kompilacja
+        run: |
+          xcodebuild -project HonorariumAdwokata.xcodeproj \
+            -scheme HonorariumAdwokata \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            MARKETING_VERSION="${{ steps.ver.outputs.version }}" \
+            CURRENT_PROJECT_VERSION="${{ steps.ver.outputs.build }}" \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            ONLY_ACTIVE_ARCH=NO \
+            build
+
+      - name: Spakuj do .ipa
+        id: ipa
+        run: |
+          APP="build/Build/Products/Release-iphoneos/HonorariumAdwokata.app"
+          test -d "$APP" || { echo "Nie znaleziono $APP"; exit 1; }
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry HonorariumAdwokata.ipa Payload
+          SIZE=$(stat -f%z HonorariumAdwokata.ipa)
+          echo "size=$SIZE" >> "$GITHUB_OUTPUT"
+          echo "Rozmiar: $SIZE bajtów"
+
+      - name: Zbuduj źródło AltStore
+        run: |
+          BASE="https://github.com/${GITHUB_REPOSITORY}/releases/download/v${{ steps.ver.outputs.version }}"
+          cp Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png icon.png
+          python3 altstore/make_source.py \
+            --version "${{ steps.ver.outputs.version }}" \
+            --build "${{ steps.ver.outputs.build }}" \
+            --date "${{ steps.ver.outputs.date }}" \
+            --size "${{ steps.ipa.outputs.size }}" \
+            --url "$BASE/HonorariumAdwokata.ipa" \
+            --icon "$BASE/icon.png" \
+            --repo "https://github.com/${GITHUB_REPOSITORY}" \
+            --out source.json
+          cat source.json
+
+      - name: Zapisz artefakty
+        uses: actions/upload-artifact@v4
+        with:
+          name: HonorariumAdwokata-${{ steps.ver.outputs.version }}
+          path: |
+            HonorariumAdwokata.ipa
+            source.json
+            icon.png
+
+      - name: Utwórz wydanie
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: Honorarium adwokata ${{ steps.ver.outputs.version }}
+          body: |
+            Niepodpisana kompilacja dla AltStore Classic.
+
+            Źródło AltStore:
+            https://github.com/${{ github.repository }}/releases/latest/download/source.json
+          files: |
+            HonorariumAdwokata.ipa
+            source.json
+            icon.png
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
