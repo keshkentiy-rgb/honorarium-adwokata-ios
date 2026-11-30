@@ -13,7 +13,7 @@
 
   <rect width="1024" height="1024" fill="url(#bg)"/>
 
-  <!-- promienie nad symbolem -->
+  <!-- промені над символом -->
   <g stroke="url(#gold)" stroke-linecap="round" fill="none" opacity="0.9">
     <path d="M512 196 L512 258" stroke-width="16"/>
     <path d="M398 214 L418 272" stroke-width="13"/>
@@ -24,15 +24,13 @@
     <path d="M810 332 L763 371" stroke-width="9"/>
   </g>
 
-  <!-- sigma -->
+  <!-- сигма -->
   <text x="512" y="672" text-anchor="middle"
         font-family="Georgia, 'Times New Roman', serif"
         font-size="430" font-weight="700" fill="url(#gold)">&#931;</text>
 
-  <!-- biało-czerwony pasek zamiast złotej linii -->
-  <rect x="372" y="762" width="140" height="7" rx="3.5" fill="#f4f1ea"/>
-  <rect x="512" y="762" width="140" height="7" rx="3.5" fill="#d7262f"/>
-
+  <!-- лінія і підпис -->
+  <rect x="372" y="762" width="280" height="7" rx="3.5" fill="url(#gold)" opacity="0.95"/>
   <text x="523" y="864" text-anchor="middle"
         font-family="Georgia, 'Times New Roman', serif"
         font-size="104" font-weight="700" letter-spacing="22" fill="url(#gold)">KLF</text>
